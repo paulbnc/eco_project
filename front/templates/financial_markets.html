@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Marchés financiers{% endblock %}
+
+{% block content %}
+    <h1>Modèles liés aux marchés financiers</h1>
+
+    <div class="button-group">
+
+        <details>
+            <summary>Modèles de valorisation d’actions growth</summary>
+            <div class="model-list">
+                <a href="#">Modèle de Durand</a>
+                <a href="{{ url_for('bates') }}">Modèle de Bates</a>
+                <a href="#">Modèle de Gordon-Shapiro</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>Modèles de valorisation d’actions value</summary>
+            <div class="model-list">
+                <a href="#">Dividend Discount Model (DDM)</a>
+                <a href="#">Residual Income Model</a>
+            </div>
+        </details>
+
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">
+        ← Retour à l’accueil
+    </a>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Modèle de Bates{% endblock %}
+
+{% block content %}
+<h1>Modèle de Bates</h1>
+
+<form method="post">
+
+    <!-- Ticker -->
+    <details open>
+        <summary>Choisir un ticker (optionnel)</summary>
+
+        <input
+            type="text"
+            name="ticker"
+            placeholder="Ex: AAPL"
+            list="tickers"
+            style="margin-top: 20px; width: 100%; padding: 12px;"
+        >
+
+        <datalist id="tickers">
+            {% for ticker in tickers %}
+                <option value="{{ ticker }}">
+            {% endfor %}
+        </datalist>
+    </details>
+
+    <!-- Paramètres -->
+    <details>
+        <summary>Paramètres du modèle</summary>
+
+        <div class="model-list">
+
+            <input type="number" step="0.01" name="r" placeholder="Taux sans risque (r)">
+            <input type="number" step="0.01" name="sigma" placeholder="Volatilité (σ)">
+            <input type="number" step="0.01" name="kappa" placeholder="Vitesse de retour (κ)">
+            <input type="number" step="0.01" name="theta" placeholder="Variance long terme (θ)">
+            <input type="number" step="0.01" name="rho" placeholder="Corrélation (ρ)">
+            <input type="number" step="0.01" name="lambda" placeholder="Intensité des sauts (λ)">
+            <input type="number" step="0.01" name="mu_j" placeholder="Espérance des sauts (μᱼ)">
+            <input type="number" step="0.01" name="sigma_j" placeholder="Volatilité des sauts (σᱼ)">
+
+        </div>
+    </details>
+
+    <button type="submit" class="button" style="margin-top: 40px;">
+        Calculer
+    </button>
+
+</form>
+
+<a href="{{ url_for('financial_markets') }}" class="back-link">
+    ← Retour aux marchés financiers
+</a>
+
+{% endblock %}
+{% if params %}
+    <details open style="margin-top: 40px;">
+        <summary>Paramètres utilisés</summary>
+        <ul style="margin-top: 20px;">
+            {% for key, value in params.items() %}
+                <li>
+                    {{ key }} = {{ value }} ({{ source[key] }})
+                </li>
+            {% endfor %}
+        </ul>
+    </details>
+{% endif %}
